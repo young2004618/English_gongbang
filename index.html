@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교실홈 - 영어공방</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar-transition { transition: all 0.3s ease-in-out; }
+        /* 접혔을 때 정렬 및 숨김 마법 */
+        #sidebar.collapsed .menu-item {
+            justify-content: center !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            gap: 0 !important; 
+        }
+        #sidebar.collapsed .menu-text { display: none !important; }
+        #sidebar.collapsed .divider { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 h-screen fixed top-0 left-0 flex flex-col justify-between z-40 sidebar-transition">
+        <div>
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <span id="logoText" class="text-2xl font-bold text-[#7E57C2] tracking-tight cursor-pointer menu-text" onclick="location.href='index.html'">영어공방</span>
+                <button id="toggleSidebarBtn" class="text-gray-400 hover:text-[#7E57C2] p-1.5 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none ml-auto">
+                    <span id="toggleArrow" class="text-xs font-bold">◀</span>
+                </button>
+            </div>
+            
+            <nav class="p-4 flex flex-col gap-1">
+                <a href="storage.html" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">📄</span> 
+                    <span class="menu-text sidebar-transition">문제지 보관함</span>
+                </a>
+                <div class="divider w-48 h-[1px] bg-gray-200 mx-auto my-1 sidebar-transition"></div>
+
+                <a href="#" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">✏️</span> 
+                    <span class="menu-text sidebar-transition">채점&클리닉</span>
+                </a>
+                <div class="divider w-48 h-[1px] bg-gray-200 mx-auto my-1 sidebar-transition"></div>
+
+                <a href="#" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">💎</span> 
+                    <span class="menu-text sidebar-transition">프리미엄 기능</span>
+                </a>
+                <div class="divider w-48 h-[1px] bg-gray-200 mx-auto my-1 sidebar-transition"></div>
+
+                <a href="#" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">📞</span> 
+                    <span class="menu-text sidebar-transition">고객센터</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 flex flex-col gap-1.5">
+            <a href="#" id="myPageBtn" class="menu-item flex items-center gap-3 px-4 py-3 bg-gray-50 border border-gray-200 text-gray-600 rounded-xl text-xs font-bold hover:bg-[#F3E5F5] hover:text-[#7E57C2] transition-colors">
+                <span class="text-base flex-shrink-0">👤</span> 
+                <span class="menu-text text-sm font-semibold tracking-tight">마이페이지 가기</span>
+            </a>
+            
+
+            <button id="logoutBtn" class="menu-item flex items-center gap-3 px-4 py-3 bg-gray-50 border border-gray-200 text-gray-600 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-colors w-full text-left">
+                <span class="grayscale opacity-70 text-base flex-shrink-0">🚪</span> 
+                <span class="menu-text text-sm font-semibold tracking-tight">로그아웃</span>
+            </button>
+            
+            <div class="text-center pt-1 menu-text">
+                <span id="userName" class="text-[11px] font-bold text-gray-400">로딩 중...</span>
+            </div>
+        </div>
+    </aside>
+
+    <div id="mainContent" class="ml-64 sidebar-transition block min-h-screen">
+        <header class="bg-white border-b border-gray-200 p-4 px-8 flex justify-between items-center sticky top-0 z-30">
+            <h1 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="grayscale opacity-60">🎛️</span> 교실홈
+            </h1>
+            <button onclick="location.href='builder.html'" class="bg-[#9575CD] text-white px-5 py-2.5 rounded-xl font-bold hover:bg-[#7E57C2] transition-colors shadow-sm text-sm">
+                문제지 만들기
+            </button>
+        </header>
+
+        <main class="p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+            <div class="mb-2">
+                <h2 class="text-2xl font-bold text-gray-800"><span id="welcomeName" class="text-[#7E57C2]">유저</span> 님, 반가워요.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center cursor-pointer hover:shadow-md transition-shadow">
+                    <div>
+                        <p class="text-sm font-bold text-gray-400 mb-1">배정 후 미채점</p>
+                        <p class="text-xs text-gray-400">학습지 <span class="font-semibold text-gray-600">0</span> &middot; 오답 <span class="font-semibold text-gray-600">0</span></p>
+                    </div>
+                    <span class="text-2xl font-bold text-[#7E57C2] bg-[#F3E5F5] px-3 py-1 rounded-full">0</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center cursor-pointer hover:shadow-md transition-shadow">
+                    <div>
+                        <p class="text-sm font-bold text-gray-400 mb-1">채점 완료 후 오답 미출제</p>
+                        <p class="text-xs text-gray-400">학습지 <span class="font-semibold text-gray-600">0</span> &middot; 오답 <span class="font-semibold text-gray-600">0</span></p>
+                    </div>
+                    <span class="text-2xl font-bold text-blue-500 bg-blue-50 px-3 py-1 rounded-full">0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div onclick="location.href='storage.html'" class="bg-white p-4 rounded-xl border border-gray-100 text-center cursor-pointer hover:bg-[#F3E5F5] transition-colors">
+                    <p class="text-xs text-gray-400 font-medium">문제지 보관함</p>
+                    <p class="text-lg font-bold text-[#7E57C2] mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-100 text-center cursor-pointer hover:bg-gray-50 transition-colors">
+                    <p class="text-xs text-gray-400 font-medium">미발송 분석 보고서</p>
+                    <p class="text-lg font-bold text-gray-700 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-100 text-center cursor-pointer hover:bg-gray-50 transition-colors">
+                    <p class="text-xs text-gray-400 font-medium">반 수</p>
+                    <p class="text-lg font-bold text-gray-700 mt-1">1</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-100 text-center cursor-pointer hover:bg-gray-50 transition-colors">
+                    <p class="text-xs text-gray-400 font-medium">학생 수</p>
+                    <p class="text-lg font-bold text-gray-700 mt-1">0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-800 text-sm">미채점 학습지 리스트</h3>
+                    </div>
+                    <div class="text-center py-12 text-gray-400 text-xs">
+                        현재 채점 대기 중인 학습지가 없습니다.
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-800 text-sm">공지사항</h3>
+                    </div>
+                    <div class="text-center py-12 text-gray-400 text-xs">
+                        새로운 공지사항이 없습니다.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

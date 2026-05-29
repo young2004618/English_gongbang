@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문제지 제작 - 영어공방</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 1~4단계 화면 전환을 위한 클래스 */
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        
+        /* 사이드바 애니메이션 전환 효과 */
+        .sidebar-transition { transition: all 0.3s ease-in-out; }
+        
+        /* 사이드바 접힘(collapsed) 모드 스타일 */
+        #sidebar.collapsed { width: 4rem; }
+        #sidebar.collapsed .menu-text, #sidebar.collapsed .divider { display: none; }
+        #sidebar.collapsed .menu-item { justify-content: center; padding: 0.75rem 0; gap: 0; }
+        
+        /* 사이드바가 접혔을 때 하단 마이페이지/로그아웃의 회색 배경 및 테두리를 투명하게 지우는 마법 */
+        #sidebar.collapsed .menu-item.bg-gray-50 {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 h-screen fixed top-0 left-0 flex flex-col justify-between z-40 sidebar-transition">
+        <div>
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <span id="logoText" class="text-2xl font-bold text-[#7E57C2] tracking-tight cursor-pointer menu-text" onclick="location.href='index.html'">영어공방</span>
+                <button id="toggleSidebarBtn" class="text-gray-400 hover:text-[#7E57C2] p-1.5 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none ml-auto">
+                    <span id="toggleArrow" class="text-xs font-bold">◀</span>
+                </button>
+            </div>
+            <nav class="p-4 flex flex-col gap-1">
+                <a href="index.html" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">🎛️</span> <span class="menu-text sidebar-transition">교실홈</span>
+                </a>
+                <a href="storage.html" class="menu-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-[#F3E5F5] hover:text-[#7E57C2] font-medium transition-colors text-sm">
+                    <span class="grayscale opacity-60 text-base flex-shrink-0">📄</span> <span class="menu-text sidebar-transition">문제지 보관함</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-gray-100">
+            <button id="logoutBtn" class="menu-item flex items-center gap-3 px-4 py-3 bg-gray-50 border border-gray-200 text-gray-600 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-red-500 hover:border-red-200 w-full text-left transition-colors">
+                <span class="grayscale opacity-70 text-base flex-shrink-0">🚪</span> <span class="menu-text sidebar-transition">로그아웃</span>
+            </button>
+        </div>
+    </aside>
+
+    <div id="mainContent" class="ml-64 sidebar-transition block min-h-screen">
+        <header class="bg-white border-b border-gray-200 p-4 px-8 sticky top-0 z-30 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <h1 class="text-lg font-bold text-gray-800 mr-4">문제지 제작</h1>
+                
+                <div class="flex items-center gap-2">
+                    <div id="step-1-indicator" class="px-4 py-2 rounded-xl bg-[#7E57C2] text-white flex items-center gap-2 transition-all shadow-sm">
+                        <span class="text-[10px] font-black opacity-70">STEP 1</span>
+                        <span class="text-sm font-bold whitespace-nowrap">디자인 선택</span>
+                    </div>
+                    <div class="w-4 h-[1px] bg-gray-200"></div>
+                    
+                    <div id="step-2-indicator" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-400 flex items-center gap-2 transition-all">
+                        <span class="text-[10px] font-black opacity-50">STEP 2</span>
+                        <span class="text-sm font-bold whitespace-nowrap">문제 선택</span>
+                    </div>
+                    <div class="w-4 h-[1px] bg-gray-200"></div>
+                    
+                    <div id="step-3-indicator" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-400 flex items-center gap-2 transition-all">
+                        <span class="text-[10px] font-black opacity-50">STEP 3</span>
+                        <span class="text-sm font-bold whitespace-nowrap">문제지 편집</span>
+                    </div>
+                    <div class="w-4 h-[1px] bg-gray-200"></div>
+                    
+                    <div id="step-4-indicator" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-400 flex items-center gap-2 transition-all">
+                        <span class="text-[10px] font-black opacity-50">STEP 4</span>
+                        <span class="text-sm font-bold whitespace-nowrap">제작 완료</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="prevBtn" class="hidden px-4 py-2 bg-gray-100 text-gray-500 rounded-lg text-sm font-bold hover:bg-gray-200 transition-all">이전</button>
+                <button id="nextBtn" class="px-6 py-2 bg-[#7E57C2] text-white rounded-lg text-sm font-bold hover:bg-[#673AB7] shadow-sm transition-all">다음 단계</button>
+            </div>
+        </header>
+
+        <main class="p-8 max-w-7xl mx-auto">
+            
+            <section id="step-1" class="step-content active">
+                <h2 class="text-xl font-bold mb-6">1단계. 어떤 형태의 문제지를 만들까요?</h2>
+                <div class="grid grid-cols-2 gap-6 mb-10">
+                    <div class="format-card p-6 bg-white border-2 border-[#7E57C2] rounded-2xl cursor-pointer shadow-sm hover:shadow-md transition-all" onclick="selectFormat('학습지', this)">
+                        <div class="text-3xl mb-3">📄</div>
+                        <h3 class="font-bold text-lg">학습지 형태</h3>
+                        <p class="text-sm text-gray-500">주제별/단원별 집중 학습을 위한 구성</p>
+                    </div>
+                    <div class="format-card p-6 bg-white border-2 border-transparent rounded-2xl cursor-pointer shadow-sm hover:shadow-md transition-all" onclick="selectFormat('시험지', this)">
+                        <div class="text-3xl mb-3">📝</div>
+                        <h3 class="font-bold text-lg">시험지 형태</h3>
+                        <p class="text-sm text-gray-500">실전 평가를 위한 실전 레이아웃 구성</p>
+                    </div>
+                </div>
+                <h2 class="text-xl font-bold mb-6">디자인 템플릿 선택</h2>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border-2 border-[#7E57C2] text-center cursor-pointer font-bold text-sm text-gray-700">라벤더 퍼플</div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-transparent text-center cursor-pointer hover:bg-gray-100 font-bold text-sm text-gray-500">오션 블루</div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-transparent text-center cursor-pointer hover:bg-gray-100 font-bold text-sm text-gray-500">포레스트 그린</div>
+                </div>
+            </section>
+
+            <section id="step-2" class="step-content">
+                <div class="flex gap-10">
+                    <div class="w-[320px] flex-shrink-0 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm h-fit sticky top-28">
+                        <h3 class="font-bold mb-4 text-gray-800">상세 필터</h3>
+                        <div class="flex flex-col gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-gray-400 block mb-1">출제 연도</label>
+                                <input type="text" id="yearSearch" placeholder="예: 2025" class="w-full p-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#7E57C2] outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-gray-400 block mb-1">문제 유형 (중복 가능)</label>
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" value="어법" class="type-checkbox"> 어법</label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" value="빈칸추론" class="type-checkbox"> 빈칸</label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" value="순서배열" class="type-checkbox"> 순서</label>
+                                    <label class="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" value="문장삽입" class="type-checkbox"> 삽입</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-gray-400 block mb-1">난이도 (오답률 기준)</label>
+                                <div class="flex gap-2 mt-2">
+                                    <button onclick="toggleDifficulty(this, '하')" class="flex-1 py-1 text-xs border border-gray-200 bg-white text-gray-500 rounded-md hover:bg-[#F3E5F5] transition-colors">하</button>
+                                    <button onclick="toggleDifficulty(this, '중')" class="flex-1 py-1 text-xs border border-gray-200 bg-white text-gray-500 rounded-md hover:bg-[#F3E5F5] transition-colors">중</button>
+                                    <button onclick="toggleDifficulty(this, '상')" class="flex-1 py-1 text-xs border border-gray-200 bg-white text-gray-500 rounded-md hover:bg-[#F3E5F5] transition-colors">상</button>
+                                    <button onclick="toggleDifficulty(this, '최상')" class="flex-1 py-1 text-xs border border-gray-200 bg-white text-gray-500 rounded-md hover:bg-[#F3E5F5] transition-colors">최상</button>
+                                </div>
+                            </div>
+                            <button id="searchBtn" class="mt-4 w-full py-2.5 bg-[#7E57C2] text-white rounded-xl font-bold text-sm hover:bg-[#673AB7] shadow-sm transition-colors">
+                                🔍 문항 검색
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 flex flex-col gap-4">
+                        <div id="questionList" class="flex flex-col gap-4"></div>
+                        
+                        <div id="paginationControls" class="hidden justify-center items-center gap-6 mt-8 mb-10">
+                            <button id="pagePrevBtn" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-400 hover:border-[#7E57C2] hover:text-[#7E57C2] transition-colors focus:outline-none">
+                                <span class="font-bold text-lg">&lt;</span>
+                            </button>
+                            <span id="pageInfo" class="text-gray-600 font-bold text-base">1 / 1</span>
+                            <button id="pageNextBtn" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-400 hover:border-[#7E57C2] hover:text-[#7E57C2] transition-colors focus:outline-none">
+                                <span class="font-bold text-lg">&gt;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="step-3" class="step-content">
+                <h2 class="text-xl font-bold mb-4">3단계. 문항 순서 재정렬</h2>
+                <p class="text-sm text-gray-500 mb-6">선택한 문항 리스트입니다. 위아래 화살표 버튼으로 순서를 자유롭게 조정하세요.</p>
+                <div id="orderingList" class="flex flex-col gap-3 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm"></div>
+            </section>
+
+            <section id="step-4" class="step-content text-center py-20">
+                <div class="text-6xl mb-6">🎉</div>
+                <h2 class="text-3xl font-bold mb-2 text-gray-800">문제지가 완성되었습니다!</h2>
+                <p class="text-gray-500 mb-10">보관함에 안전하게 저장되었으며, 아래 버튼으로 즉시 저장 및 인쇄 가능합니다.</p>
+                <div class="flex justify-center gap-4">
+                    <button class="px-8 py-3 bg-[#7E57C2] text-white rounded-xl font-bold hover:bg-[#673AB7] shadow-sm">문제지 PDF 저장</button>
+                    <button class="px-8 py-3 bg-gray-100 text-gray-600 rounded-xl font-bold hover:bg-gray-200">해설지 같이 출력</button>
+                </div>
+                <button onclick="location.href='storage.html'" class="mt-8 text-[#7E57C2] font-bold hover:underline block mx-auto">문제지 보관함으로 이동하기</button>
+            </section>
+
+        </main>
+    </div>
+
+    <script type="module" src="js/builder.js"></script>
+</body>
+</html>
